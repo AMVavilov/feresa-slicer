@@ -26,6 +26,7 @@ import {
     createCameraViewPreference,
     normalizeCameraViewPreset,
 } from "./camera-view.mjs";
+import { createViewerPlatformBridge } from "./viewer-platform-bridge.mjs";
 
 const canvas = document.getElementById("scene");
 const statusElement = document.getElementById("status");
@@ -34,6 +35,7 @@ const resetButton = document.getElementById("reset");
 const queryParams = new URLSearchParams(window.location.search);
 const cameraViewPreference = createCameraViewPreference();
 const viewerLanguage = queryParams.get("lang") === "ru" ? "ru" : "en";
+const platformBridge = createViewerPlatformBridge(window);
 const viewerText = {
     ru: {
         waitingModel: "Загрузите STL-модель",
@@ -157,7 +159,7 @@ function reportError(message) {
     if (disposed) return;
     statusElement.textContent = message;
     statusElement.style.color = "#8b1f17";
-    if (window.AndroidBridge?.onError) window.AndroidBridge.onError(String(message));
+    platformBridge.onError(String(message));
 }
 
 function initRenderer() {
@@ -394,9 +396,7 @@ function cameraStateSnapshot(source = "api", interactionActive = false) {
 function reportCameraState(source = "api", interactionActive = false) {
     if (disposed) return null;
     const payload = cameraStateSnapshot(source, interactionActive);
-    if (payload && window.AndroidBridge?.onCameraState) {
-        window.AndroidBridge.onCameraState(JSON.stringify(payload));
-    }
+    if (payload) platformBridge.onCameraState(JSON.stringify(payload));
     return payload;
 }
 
@@ -866,14 +866,12 @@ function reportSceneState(notify = true) {
         objectCount: objects.length,
         objects,
     };
-    if (notify && window.AndroidBridge?.onSceneState) {
-        window.AndroidBridge.onSceneState(JSON.stringify(payload));
-    }
+    if (notify) platformBridge.onSceneState(JSON.stringify(payload));
 }
 
 function reportObjectSelection(objectId, source) {
-    if (!disposed && window.AndroidBridge?.onObjectSelected) {
-        window.AndroidBridge.onObjectSelected(JSON.stringify(objectSelectionPayload(objectId, source)));
+    if (!disposed) {
+        platformBridge.onObjectSelected(JSON.stringify(objectSelectionPayload(objectId, source)));
     }
 }
 
@@ -1087,8 +1085,8 @@ function segmentColor(segment, maximumSpeed, lineWidthRange, layerHeightRange) {
 }
 
 function reportToolpathSelection(eligible, visible) {
-    if (!disposed && window.AndroidBridge?.onToolpathSelection) {
-        window.AndroidBridge.onToolpathSelection(
+    if (!disposed) {
+        platformBridge.onToolpathSelection(
             JSON.stringify(toolpathSelectionPayload(eligible, visible, {
                 lineCount: toolpathData?.lineCount ?? 0,
                 commands: toolpathCommandWindow(eligible, visible),
@@ -1157,8 +1155,8 @@ function rebuildToolpath() {
     const renderedLines = toolpathLines;
     toolpathRenderedFrame = requestAnimationFrame(() => {
         toolpathRenderedFrame = null;
-        if (!disposed && toolpathLines === renderedLines && window.AndroidBridge?.onToolpathRendered) {
-            window.AndroidBridge.onToolpathRendered(toolpathSegmentCount);
+        if (!disposed && toolpathLines === renderedLines) {
+            platformBridge.onToolpathRendered(toolpathSegmentCount);
         }
     });
 }
@@ -1414,6 +1412,6 @@ if (initRenderer()) {
     // loadModels() restores that snapshot would overwrite it. The first authoritative camera
     // callback is emitted by settleCameraAfterSceneChange() after the scene has either restored
     // the saved camera or auto-fitted the newly loaded model/bed.
-    if (!disposed && window.AndroidBridge?.onReady) window.AndroidBridge.onReady();
+    if (!disposed) platformBridge.onReady();
     requestRender();
 }

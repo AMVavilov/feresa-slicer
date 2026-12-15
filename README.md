@@ -1,4 +1,8 @@
-# Feresa Slicer for Android
+# Feresa Slicer
+
+For iPhone and iPad, see [local slicing and build instructions](docs/apple/README.md), [support](docs/apple/SUPPORT.md) and the [privacy policy](docs/apple/PRIVACY.md).
+
+## Android
 
 Android-first, offline FDM slicing application. Feresa now sends its complete
 print configuration to a pinned, headless Android build of OrcaSlicer

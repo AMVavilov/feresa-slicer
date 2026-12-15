@@ -257,3 +257,14 @@ The package includes `AGPL-3.0.txt` plus these files below `licenses/`:
 
 The OCCT exception text is retained as a source-history reference. The
 no-OCCT Android engine does not package or link OCCT code.
+
+## Apple OrcaCore prototype
+
+The iOS build links the OrcaCore static library and bundles a
+subset of upstream vendor profiles from angelo-hub/orcaslicer, revision
+19503506f8496ec164b534007d46f7f82207079e (AGPL-3.0). Source and build files:
+https://github.com/angelo-hub/orcaslicer/tree/19503506f8496ec164b534007d46f7f82207079e
+OrcaSlicer upstream baseline 3880f2c58ec392ed2bd5938ab31c9c7c496c0eb2.
+Copyright the respective OrcaSlicer, PrusaSlicer, Bambu Studio, Slic3r and
+mobile fork contributors. Feresa adds an Objective-C++ interface, geometry
+normalization, an offline SwiftUI client and G-code export.

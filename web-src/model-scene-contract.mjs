@@ -143,10 +143,16 @@ export function objectSelectionPayload(objectId, source = "api") {
     };
 }
 
+/**
+ * Pointer taps are interaction events, not only state changes. Report them even when the tapped
+ * model was already selected so the native UI can reveal contextual controls. API-driven
+ * selection remains quiet when it repeats the current value, preventing bridge feedback loops.
+ */
 export function shouldReportObjectSelection(changed, source = "api") {
     return Boolean(changed) || source === "pointer";
 }
 
+/** Pure tap gate shared with the viewer so orbit, pan, pinch, and long presses never look like taps. */
 export function pointerGestureIsTap({
     isPrimary,
     button,

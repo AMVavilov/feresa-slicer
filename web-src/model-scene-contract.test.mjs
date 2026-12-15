@@ -210,24 +210,25 @@ test("selection payload is deterministic and nullable", () => {
     });
 });
 
-test("pointer selection is reported even when the selected object did not change", () => {
-    assert.equal(shouldReportObjectSelection(false, "pointer"), true);
-    assert.equal(shouldReportObjectSelection(false, "api"), false);
+test("pointer taps are reported even when the selected object does not change", () => {
     assert.equal(shouldReportObjectSelection(true, "api"), true);
+    assert.equal(shouldReportObjectSelection(false, "api"), false);
+    assert.equal(shouldReportObjectSelection(false, "pointer"), true);
 });
 
-test("only a short stationary primary-pointer gesture is treated as a tap", () => {
+test("tap gate rejects drags, long presses, secondary buttons, and multi-touch", () => {
     const tap = {
         isPrimary: true,
         button: 0,
-        maximumDistance: 8,
-        durationMs: 500,
+        maximumDistance: 4,
+        durationMs: 180,
         hadMultiplePointers: false,
-        cameraChanged: false,
     };
     assert.equal(pointerGestureIsTap(tap), true);
-    assert.equal(pointerGestureIsTap({ ...tap, maximumDistance: 8.1 }), false);
+    assert.equal(pointerGestureIsTap({ ...tap, button: -1 }), true);
+    assert.equal(pointerGestureIsTap({ ...tap, maximumDistance: 9 }), false);
     assert.equal(pointerGestureIsTap({ ...tap, durationMs: 501 }), false);
+    assert.equal(pointerGestureIsTap({ ...tap, button: 2 }), false);
     assert.equal(pointerGestureIsTap({ ...tap, hadMultiplePointers: true }), false);
     assert.equal(pointerGestureIsTap({ ...tap, cameraChanged: true }), false);
     assert.equal(pointerGestureIsTap({ ...tap, isPrimary: false }), false);

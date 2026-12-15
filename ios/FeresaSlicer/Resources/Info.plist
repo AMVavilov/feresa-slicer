@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>Feresa Slicer</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>3D printing files</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Default</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>tech.g24.feresaslicer.stl</string>
+				<string>tech.g24.feresaslicer.obj</string>
+				<string>tech.g24.feresaslicer.3mf</string>
+				<string>tech.g24.feresaslicer.gcode</string>
+			</array>
+		</dict>
+	</array>
+	<key>UTImportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeConformsTo</key><array><string>public.data</string></array>
+			<key>UTTypeDescription</key><string>STL model</string>
+			<key>UTTypeIdentifier</key><string>tech.g24.feresaslicer.stl</string>
+			<key>UTTypeTagSpecification</key><dict><key>public.filename-extension</key><array><string>stl</string></array><key>public.mime-type</key><string>model/stl</string></dict>
+		</dict>
+		<dict>
+			<key>UTTypeConformsTo</key><array><string>public.data</string></array>
+			<key>UTTypeDescription</key><string>Wavefront OBJ model</string>
+			<key>UTTypeIdentifier</key><string>tech.g24.feresaslicer.obj</string>
+			<key>UTTypeTagSpecification</key><dict><key>public.filename-extension</key><array><string>obj</string></array><key>public.mime-type</key><string>model/obj</string></dict>
+		</dict>
+		<dict>
+			<key>UTTypeConformsTo</key><array><string>public.zip-archive</string></array>
+			<key>UTTypeDescription</key><string>3MF model</string>
+			<key>UTTypeIdentifier</key><string>tech.g24.feresaslicer.3mf</string>
+			<key>UTTypeTagSpecification</key><dict><key>public.filename-extension</key><array><string>3mf</string></array><key>public.mime-type</key><string>model/3mf</string></dict>
+		</dict>
+		<dict>
+			<key>UTTypeConformsTo</key><array><string>public.plain-text</string></array>
+			<key>UTTypeDescription</key><string>G-code</string>
+			<key>UTTypeIdentifier</key><string>tech.g24.feresaslicer.gcode</string>
+			<key>UTTypeTagSpecification</key><dict><key>public.filename-extension</key><array><string>gcode</string></array><key>public.mime-type</key><string>text/x.gcode</string></dict>
+		</dict>
+	</array>
+	<key>LSRequiresIPhoneOS</key><true/>
+	<key>ITSAppUsesNonExemptEncryption</key><false/>
+	<key>LSSupportsOpeningDocumentsInPlace</key><false/>
+	<key>NSAppTransportSecurity</key><dict><key>NSAllowsLocalNetworking</key><true/></dict>
+	<key>NSLocalNetworkUsageDescription</key><string>Feresa Slicer connects to a printer selected by you on your local network.</string>
+	<key>UILaunchScreen</key><dict/>
+	<key>UISupportedInterfaceOrientations</key><array><string>UIInterfaceOrientationPortrait</string><string>UIInterfaceOrientationLandscapeLeft</string><string>UIInterfaceOrientationLandscapeRight</string></array>
+	<key>UISupportedInterfaceOrientations~ipad</key><array><string>UIInterfaceOrientationPortrait</string><string>UIInterfaceOrientationPortraitUpsideDown</string><string>UIInterfaceOrientationLandscapeLeft</string><string>UIInterfaceOrientationLandscapeRight</string></array>
+</dict>
+</plist>

@@ -29,7 +29,7 @@ test("manual OrbitControls interaction reports a free camera state", () => {
     assert.match(viewerSource, /controls\.addEventListener\("start", onCameraControlsStart\)/);
     assert.match(viewerSource, /controls\.addEventListener\("end", onCameraControlsEnd\)/);
     assert.match(viewerSource, /activeCameraPreset = null;\s*reportCameraState\("manual", true\)/);
-    assert.match(viewerSource, /window\.AndroidBridge\.onCameraState\(JSON\.stringify\(payload\)\)/);
+    assert.match(viewerSource, /platformBridge\.onCameraState\(JSON\.stringify\(payload\)\)/);
     assert.match(viewerSource, /mode: activeCameraPreset == null \? "free" : "preset"/);
 });
 
@@ -51,7 +51,7 @@ test("viewer ready callback cannot overwrite a saved camera before scene restora
     )?.[1];
     assert.ok(bootstrapBlock, "viewer bootstrap block must remain discoverable");
     assert.doesNotMatch(bootstrapBlock, /reportCameraState\(/);
-    assert.match(bootstrapBlock, /window\.AndroidBridge\?\.onReady/);
+    assert.match(bootstrapBlock, /platformBridge\.onReady\(\)/);
 });
 
 test("scene settling restores a saved camera or auto-fits before reporting state", () => {
@@ -77,5 +77,5 @@ test("toolpath preview allocates compact GPU buffers and reports a completed ren
     assert.match(viewerSource, /new THREE\.BufferAttribute\(positions, 3\)/);
     assert.match(viewerSource, /new THREE\.BufferAttribute\(colors, 3\)/);
     assert.match(viewerSource, /requestAnimationFrame\(\(\) => \{/);
-    assert.match(viewerSource, /window\.AndroidBridge\.onToolpathRendered\(toolpathSegmentCount\)/);
+    assert.match(viewerSource, /platformBridge\.onToolpathRendered\(toolpathSegmentCount\)/);
 });

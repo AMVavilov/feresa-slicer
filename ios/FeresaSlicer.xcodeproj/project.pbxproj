@@ -1,0 +1,772 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		01FA641298051CCE856B91B4 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C3B51C78066D2BFC6FA6BAE /* AppModel.swift */; };
+		1BDEC9E263F5478AB6FF7B27 /* ModelWorkspaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2713CE723E174D9A090AC11 /* ModelWorkspaceView.swift */; };
+		3D8CFECDE78A8B9D3E56D76D /* SliceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B38C201B0908D8D9B29F56BE /* SliceTests.swift */; };
+		4184F092CAA49A11A7B0187D /* FeresaModelViewer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A578F703919B8AC91645CC82 /* FeresaModelViewer.swift */; };
+		4FF837598CFFD733020249A1 /* SupportedModelFormat.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2D7506F765599C90F65F5CC /* SupportedModelFormat.swift */; };
+		541147E0A92FECD534D74D8C /* cube-10mm.stl in Resources */ = {isa = PBXBuildFile; fileRef = C2E224192D76FDB5C33D5BE2 /* cube-10mm.stl */; };
+		55E6234710DC452FAF129DD7 /* ViewerSchemeHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 762DC1AA3AE2BF2794182C6B /* ViewerSchemeHandler.swift */; };
+		5D7A8B71D87291B6B3DF5FE0 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 46DBF6782CA9366A9272B4F6 /* Localizable.strings */; };
+		661C9C775D61DE9A53A7A76D /* cube.obj in Resources */ = {isa = PBXBuildFile; fileRef = 12F646AD27F2DBA25861C00D /* cube.obj */; };
+		6CC9364EC39B3A297C49484B /* SliceJob.swift in Sources */ = {isa = PBXBuildFile; fileRef = 184257F6BA302AB8F8ADAB13 /* SliceJob.swift */; };
+		7F04AFE791CA9280E41AE300 /* OpenSourceDocumentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8EE2113D059E253BD2DB84D /* OpenSourceDocumentTests.swift */; };
+		8289E917BCE203B875A597DB /* FeresaSlicerUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6817D5DD1085F3CE4F87A85 /* FeresaSlicerUITests.swift */; };
+		847D151DB4B79CE2B6117EA3 /* AppModelPersistenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F892FE1F2F30D4B0EC0ACF74 /* AppModelPersistenceTests.swift */; };
+		86280EF36538617CA8EC2814 /* EngineResources in Resources */ = {isa = PBXBuildFile; fileRef = 62E0532124F7CD69786D3F06 /* EngineResources */; };
+		932C374DDB452332268E662E /* OrcaCore.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = CE8831A5185343FB03A9646E /* OrcaCore.xcframework */; };
+		A6FFAF458BAD0E5FECA8DE82 /* SupportedModelFormatTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6553CC094A1FC0C13DE46B19 /* SupportedModelFormatTests.swift */; };
+		B05EDF0F4ACAB662FECD635F /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 587CF7601F0584F60A96C091 /* PrivacyInfo.xcprivacy */; };
+		B0AD481233C2DFE3EE1879C1 /* multipart.3mf in Resources */ = {isa = PBXBuildFile; fileRef = B5C5153DE45F2C210AB9F12E /* multipart.3mf */; };
+		B3375FA38D10703C1381D08F /* AppDestination.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB3F34F6791C67A15F6622C1 /* AppDestination.swift */; };
+		B4F6240625B34AABEB5C8623 /* ModelLibraryManifest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76FA42D17B61C9BF84CEF80E /* ModelLibraryManifest.swift */; };
+		B6E086F0599DF051BB50720C /* cube-10mm.stl in Resources */ = {isa = PBXBuildFile; fileRef = 1DB2C0BB14DF32FDCD0CDBE1 /* cube-10mm.stl */; };
+		BD74C0D254F0EEFD6598E467 /* ViewerSceneConfigurationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4986B6F30B0729561E4DA45 /* ViewerSceneConfigurationTests.swift */; };
+		BE5A6A956E1EF5608A4BC02E /* ViewerTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 324DB88F6BD9D7A2726BF095 /* ViewerTypes.swift */; };
+		C15EDD11D075B8038C9C37AA /* multipart.3mf in Resources */ = {isa = PBXBuildFile; fileRef = B5C5153DE45F2C210AB9F12E /* multipart.3mf */; };
+		C460ED5A7BCF9FC387B72A0E /* viewer in Resources */ = {isa = PBXBuildFile; fileRef = 96FB8245AD4F9BB4542A57C2 /* viewer */; };
+		C88B0A37571398D6439B5B4A /* FeresaSlicerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4DDB0AF78993056CDD2E7F9 /* FeresaSlicerApp.swift */; };
+		CAA718E9933500F2ADF59FAC /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 566048219DB43ECCD1CE4375 /* RootView.swift */; };
+		D1A43470AC7E1270CAF237CE /* ViewerSchemeHandlerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1FD5F3AE6CF3525AFC2950A /* ViewerSchemeHandlerTests.swift */; };
+		D3B8830C5F9438B062759A8F /* SettingsViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5371A76B74EF2205A4B4F085 /* SettingsViews.swift */; };
+		D55BC50D4E9279D52B6E1683 /* Feresa-AGPL-3.0.txt in Resources */ = {isa = PBXBuildFile; fileRef = 112AB8FC449EF1B8D167012C /* Feresa-AGPL-3.0.txt */; };
+		DA25982348092692F45C7B2D /* Slicing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 505AA600C8A7CD5608A4AB1D /* Slicing.swift */; };
+		DD2E68CE08810ED0C7280860 /* OpenSourceDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88AC424988E803D34E5C3A7A /* OpenSourceDocument.swift */; };
+		DD5A63E5912299B866F17FAA /* FeresaEngine.mm in Sources */ = {isa = PBXBuildFile; fileRef = 20864A7AEE93304595546D46 /* FeresaEngine.mm */; };
+		EC38816DE8863B8A96821AA1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7B26C44ABDF9F93932F7AED0 /* Assets.xcassets */; };
+		F31A5114E3EEAACD3184168B /* SliceFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 503878AE8454ACE592B955D6 /* SliceFlow.swift */; };
+		F3DA693C548ADF45BE250A92 /* NOTICE.md in Resources */ = {isa = PBXBuildFile; fileRef = 60F4DFE815B20A5A4BB236C7 /* NOTICE.md */; };
+		FD253B5E944D7782B1B2216C /* SliceViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD9BACB33EB7EACB058FF4C1 /* SliceViews.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		F4D81FC97197CB2597440795 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B33FA0E310FEE9A274D7588A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 53D1F99CC3FE4E3DD2041F8D;
+			remoteInfo = FeresaSlicer;
+		};
+		F5FF563B0975E65D6F0911A2 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B33FA0E310FEE9A274D7588A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 53D1F99CC3FE4E3DD2041F8D;
+			remoteInfo = FeresaSlicer;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		112AB8FC449EF1B8D167012C /* Feresa-AGPL-3.0.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Feresa-AGPL-3.0.txt"; sourceTree = "<group>"; };
+		12F646AD27F2DBA25861C00D /* cube.obj */ = {isa = PBXFileReference; path = cube.obj; sourceTree = "<group>"; };
+		184257F6BA302AB8F8ADAB13 /* SliceJob.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SliceJob.swift; sourceTree = "<group>"; };
+		19199390C8213FEC1924B716 /* FeresaSlicer.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = FeresaSlicer.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1DB2C0BB14DF32FDCD0CDBE1 /* cube-10mm.stl */ = {isa = PBXFileReference; path = "cube-10mm.stl"; sourceTree = "<group>"; };
+		2031D3BEC5BF6A95491E0CE2 /* FeresaSlicerUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = FeresaSlicerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		20864A7AEE93304595546D46 /* FeresaEngine.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = FeresaEngine.mm; sourceTree = "<group>"; };
+		324DB88F6BD9D7A2726BF095 /* ViewerTypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewerTypes.swift; sourceTree = "<group>"; };
+		3C3B51C78066D2BFC6FA6BAE /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		503878AE8454ACE592B955D6 /* SliceFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SliceFlow.swift; sourceTree = "<group>"; };
+		505AA600C8A7CD5608A4AB1D /* Slicing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Slicing.swift; sourceTree = "<group>"; };
+		5371A76B74EF2205A4B4F085 /* SettingsViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViews.swift; sourceTree = "<group>"; };
+		566048219DB43ECCD1CE4375 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		587CF7601F0584F60A96C091 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		60F4DFE815B20A5A4BB236C7 /* NOTICE.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = NOTICE.md; sourceTree = "<group>"; };
+		62E0532124F7CD69786D3F06 /* EngineResources */ = {isa = PBXFileReference; lastKnownFileType = folder; path = EngineResources; sourceTree = SOURCE_ROOT; };
+		6553CC094A1FC0C13DE46B19 /* SupportedModelFormatTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupportedModelFormatTests.swift; sourceTree = "<group>"; };
+		762DC1AA3AE2BF2794182C6B /* ViewerSchemeHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewerSchemeHandler.swift; sourceTree = "<group>"; };
+		76FA42D17B61C9BF84CEF80E /* ModelLibraryManifest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelLibraryManifest.swift; sourceTree = "<group>"; };
+		7B26C44ABDF9F93932F7AED0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		85C1109F2EFAC147C9CCA9C9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		88AC424988E803D34E5C3A7A /* OpenSourceDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenSourceDocument.swift; sourceTree = "<group>"; };
+		96FB8245AD4F9BB4542A57C2 /* viewer */ = {isa = PBXFileReference; lastKnownFileType = folder; name = viewer; path = ../app/src/main/assets/viewer; sourceTree = SOURCE_ROOT; };
+		A4986B6F30B0729561E4DA45 /* ViewerSceneConfigurationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewerSceneConfigurationTests.swift; sourceTree = "<group>"; };
+		A578F703919B8AC91645CC82 /* FeresaModelViewer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeresaModelViewer.swift; sourceTree = "<group>"; };
+		AC2D7C3E747496C99ECEACF5 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		B38C201B0908D8D9B29F56BE /* SliceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SliceTests.swift; sourceTree = "<group>"; };
+		B4DDB0AF78993056CDD2E7F9 /* FeresaSlicerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeresaSlicerApp.swift; sourceTree = "<group>"; };
+		B5C5153DE45F2C210AB9F12E /* multipart.3mf */ = {isa = PBXFileReference; path = multipart.3mf; sourceTree = "<group>"; };
+		B8EE2113D059E253BD2DB84D /* OpenSourceDocumentTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenSourceDocumentTests.swift; sourceTree = "<group>"; };
+		B9A281BBA9FF216E57D48B4B /* FeresaEngine.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FeresaEngine.h; sourceTree = "<group>"; };
+		C2E224192D76FDB5C33D5BE2 /* cube-10mm.stl */ = {isa = PBXFileReference; path = "cube-10mm.stl"; sourceTree = "<group>"; };
+		CD9BACB33EB7EACB058FF4C1 /* SliceViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SliceViews.swift; sourceTree = "<group>"; };
+		CE8831A5185343FB03A9646E /* OrcaCore.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = OrcaCore.xcframework; path = Frameworks/OrcaCore.xcframework; sourceTree = "<group>"; };
+		CF9443DE00A7372E9BFDF258 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D2713CE723E174D9A090AC11 /* ModelWorkspaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelWorkspaceView.swift; sourceTree = "<group>"; };
+		D6817D5DD1085F3CE4F87A85 /* FeresaSlicerUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeresaSlicerUITests.swift; sourceTree = "<group>"; };
+		EF0AD06465EEF0215E3CC84F /* FeresaSlicerTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = FeresaSlicerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F1FD5F3AE6CF3525AFC2950A /* ViewerSchemeHandlerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewerSchemeHandlerTests.swift; sourceTree = "<group>"; };
+		F2D7506F765599C90F65F5CC /* SupportedModelFormat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupportedModelFormat.swift; sourceTree = "<group>"; };
+		F892FE1F2F30D4B0EC0ACF74 /* AppModelPersistenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModelPersistenceTests.swift; sourceTree = "<group>"; };
+		FB3F34F6791C67A15F6622C1 /* AppDestination.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDestination.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		E4EAFDD0314E44803D6FA57A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				932C374DDB452332268E662E /* OrcaCore.xcframework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		026A3A5CE14C72237D1BB7B9 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				CE8831A5185343FB03A9646E /* OrcaCore.xcframework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		1F1557B75FB64EE0277933F0 /* Viewer */ = {
+			isa = PBXGroup;
+			children = (
+				A578F703919B8AC91645CC82 /* FeresaModelViewer.swift */,
+				762DC1AA3AE2BF2794182C6B /* ViewerSchemeHandler.swift */,
+				324DB88F6BD9D7A2726BF095 /* ViewerTypes.swift */,
+			);
+			path = Viewer;
+			sourceTree = "<group>";
+		};
+		37A3DF646D544D01C476CBD8 /* test-data */ = {
+			isa = PBXGroup;
+			children = (
+				1DB2C0BB14DF32FDCD0CDBE1 /* cube-10mm.stl */,
+			);
+			name = "test-data";
+			path = "../test-data";
+			sourceTree = "<group>";
+		};
+		42454F9D6BF262A2FD28532B = {
+			isa = PBXGroup;
+			children = (
+				F37D95A2F133876BF35B31EC /* feresa-slicer-ios-36 */,
+				8B68943B7D0BBE90DA89EB79 /* FeresaSlicer */,
+				7404F1F7459EDCB4897266DA /* FeresaSlicerTests */,
+				868FB635C48C55E3EFAA68B6 /* FeresaSlicerUITests */,
+				37A3DF646D544D01C476CBD8 /* test-data */,
+				62E0532124F7CD69786D3F06 /* EngineResources */,
+				96FB8245AD4F9BB4542A57C2 /* viewer */,
+				026A3A5CE14C72237D1BB7B9 /* Frameworks */,
+				900978E8F6D0FC0B6C170C1E /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		7404F1F7459EDCB4897266DA /* FeresaSlicerTests */ = {
+			isa = PBXGroup;
+			children = (
+				F892FE1F2F30D4B0EC0ACF74 /* AppModelPersistenceTests.swift */,
+				C2E224192D76FDB5C33D5BE2 /* cube-10mm.stl */,
+				12F646AD27F2DBA25861C00D /* cube.obj */,
+				B5C5153DE45F2C210AB9F12E /* multipart.3mf */,
+				B8EE2113D059E253BD2DB84D /* OpenSourceDocumentTests.swift */,
+				B38C201B0908D8D9B29F56BE /* SliceTests.swift */,
+				6553CC094A1FC0C13DE46B19 /* SupportedModelFormatTests.swift */,
+				A4986B6F30B0729561E4DA45 /* ViewerSceneConfigurationTests.swift */,
+				F1FD5F3AE6CF3525AFC2950A /* ViewerSchemeHandlerTests.swift */,
+			);
+			path = FeresaSlicerTests;
+			sourceTree = "<group>";
+		};
+		85DC85FDE4BF02E9D3E75D4E /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				3C3B51C78066D2BFC6FA6BAE /* AppModel.swift */,
+				76FA42D17B61C9BF84CEF80E /* ModelLibraryManifest.swift */,
+				88AC424988E803D34E5C3A7A /* OpenSourceDocument.swift */,
+				184257F6BA302AB8F8ADAB13 /* SliceJob.swift */,
+				F2D7506F765599C90F65F5CC /* SupportedModelFormat.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		868FB635C48C55E3EFAA68B6 /* FeresaSlicerUITests */ = {
+			isa = PBXGroup;
+			children = (
+				D6817D5DD1085F3CE4F87A85 /* FeresaSlicerUITests.swift */,
+				503878AE8454ACE592B955D6 /* SliceFlow.swift */,
+			);
+			path = FeresaSlicerUITests;
+			sourceTree = "<group>";
+		};
+		8B68943B7D0BBE90DA89EB79 /* FeresaSlicer */ = {
+			isa = PBXGroup;
+			children = (
+				A6C1B84A48612A90EEE57171 /* Engine */,
+				85DC85FDE4BF02E9D3E75D4E /* Model */,
+				E739306840A94FA00A74B0E6 /* Resources */,
+				9804AC54E67E2A1D6CEE83D8 /* UI */,
+				1F1557B75FB64EE0277933F0 /* Viewer */,
+				7B26C44ABDF9F93932F7AED0 /* Assets.xcassets */,
+				B4DDB0AF78993056CDD2E7F9 /* FeresaSlicerApp.swift */,
+				505AA600C8A7CD5608A4AB1D /* Slicing.swift */,
+			);
+			path = FeresaSlicer;
+			sourceTree = "<group>";
+		};
+		900978E8F6D0FC0B6C170C1E /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				19199390C8213FEC1924B716 /* FeresaSlicer.app */,
+				EF0AD06465EEF0215E3CC84F /* FeresaSlicerTests.xctest */,
+				2031D3BEC5BF6A95491E0CE2 /* FeresaSlicerUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		9804AC54E67E2A1D6CEE83D8 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				FB3F34F6791C67A15F6622C1 /* AppDestination.swift */,
+				D2713CE723E174D9A090AC11 /* ModelWorkspaceView.swift */,
+				566048219DB43ECCD1CE4375 /* RootView.swift */,
+				5371A76B74EF2205A4B4F085 /* SettingsViews.swift */,
+				CD9BACB33EB7EACB058FF4C1 /* SliceViews.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		A6C1B84A48612A90EEE57171 /* Engine */ = {
+			isa = PBXGroup;
+			children = (
+				B9A281BBA9FF216E57D48B4B /* FeresaEngine.h */,
+				20864A7AEE93304595546D46 /* FeresaEngine.mm */,
+			);
+			path = Engine;
+			sourceTree = "<group>";
+		};
+		E739306840A94FA00A74B0E6 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				46DBF6782CA9366A9272B4F6 /* Localizable.strings */,
+				112AB8FC449EF1B8D167012C /* Feresa-AGPL-3.0.txt */,
+				85C1109F2EFAC147C9CCA9C9 /* Info.plist */,
+				587CF7601F0584F60A96C091 /* PrivacyInfo.xcprivacy */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		F37D95A2F133876BF35B31EC /* feresa-slicer-ios-36 */ = {
+			isa = PBXGroup;
+			children = (
+				60F4DFE815B20A5A4BB236C7 /* NOTICE.md */,
+			);
+			name = "feresa-slicer-ios-36";
+			path = ..;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		02B6D41C5807AD5D40A48A1F /* FeresaSlicerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 873F200905C3E08E4690FD0B /* Build configuration list for PBXNativeTarget "FeresaSlicerTests" */;
+			buildPhases = (
+				4FC66348E50E4369A20E24DF /* Sources */,
+				A599FE8CF714A96FF98218ED /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				24A6B58C4F1B6E82367C8D12 /* PBXTargetDependency */,
+			);
+			name = FeresaSlicerTests;
+			packageProductDependencies = (
+			);
+			productName = FeresaSlicerTests;
+			productReference = EF0AD06465EEF0215E3CC84F /* FeresaSlicerTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		53D1F99CC3FE4E3DD2041F8D /* FeresaSlicer */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 717F879CE7FB80B7B1E9CC5A /* Build configuration list for PBXNativeTarget "FeresaSlicer" */;
+			buildPhases = (
+				8BFF279465CDE602E0BEE455 /* Sources */,
+				A8DDACDBE45164CA0FAD74F9 /* Resources */,
+				E4EAFDD0314E44803D6FA57A /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FeresaSlicer;
+			packageProductDependencies = (
+			);
+			productName = FeresaSlicer;
+			productReference = 19199390C8213FEC1924B716 /* FeresaSlicer.app */;
+			productType = "com.apple.product-type.application";
+		};
+		6412870EEC7AD6F161D46407 /* FeresaSlicerUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8714E92B1DA835367564B53F /* Build configuration list for PBXNativeTarget "FeresaSlicerUITests" */;
+			buildPhases = (
+				B4300D015DA7801E00CA0E3E /* Sources */,
+				61EC6BB64E0D3A1CDBF144E3 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				BAB40C67F3557C32B3EBD9A7 /* PBXTargetDependency */,
+			);
+			name = FeresaSlicerUITests;
+			packageProductDependencies = (
+			);
+			productName = FeresaSlicerUITests;
+			productReference = 2031D3BEC5BF6A95491E0CE2 /* FeresaSlicerUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B33FA0E310FEE9A274D7588A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					02B6D41C5807AD5D40A48A1F = {
+						ProvisioningStyle = Automatic;
+					};
+					53D1F99CC3FE4E3DD2041F8D = {
+						ProvisioningStyle = Automatic;
+					};
+					6412870EEC7AD6F161D46407 = {
+						ProvisioningStyle = Automatic;
+						TestTargetID = 53D1F99CC3FE4E3DD2041F8D;
+					};
+				};
+			};
+			buildConfigurationList = 3C0BBF8FE7B3B601C18E019B /* Build configuration list for PBXProject "FeresaSlicer" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+				ru,
+			);
+			mainGroup = 42454F9D6BF262A2FD28532B;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 900978E8F6D0FC0B6C170C1E /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				53D1F99CC3FE4E3DD2041F8D /* FeresaSlicer */,
+				02B6D41C5807AD5D40A48A1F /* FeresaSlicerTests */,
+				6412870EEC7AD6F161D46407 /* FeresaSlicerUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		61EC6BB64E0D3A1CDBF144E3 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B6E086F0599DF051BB50720C /* cube-10mm.stl in Resources */,
+				B0AD481233C2DFE3EE1879C1 /* multipart.3mf in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A599FE8CF714A96FF98218ED /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				541147E0A92FECD534D74D8C /* cube-10mm.stl in Resources */,
+				661C9C775D61DE9A53A7A76D /* cube.obj in Resources */,
+				C15EDD11D075B8038C9C37AA /* multipart.3mf in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A8DDACDBE45164CA0FAD74F9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EC38816DE8863B8A96821AA1 /* Assets.xcassets in Resources */,
+				86280EF36538617CA8EC2814 /* EngineResources in Resources */,
+				D55BC50D4E9279D52B6E1683 /* Feresa-AGPL-3.0.txt in Resources */,
+				5D7A8B71D87291B6B3DF5FE0 /* Localizable.strings in Resources */,
+				F3DA693C548ADF45BE250A92 /* NOTICE.md in Resources */,
+				B05EDF0F4ACAB662FECD635F /* PrivacyInfo.xcprivacy in Resources */,
+				C460ED5A7BCF9FC387B72A0E /* viewer in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4FC66348E50E4369A20E24DF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				847D151DB4B79CE2B6117EA3 /* AppModelPersistenceTests.swift in Sources */,
+				7F04AFE791CA9280E41AE300 /* OpenSourceDocumentTests.swift in Sources */,
+				3D8CFECDE78A8B9D3E56D76D /* SliceTests.swift in Sources */,
+				A6FFAF458BAD0E5FECA8DE82 /* SupportedModelFormatTests.swift in Sources */,
+				BD74C0D254F0EEFD6598E467 /* ViewerSceneConfigurationTests.swift in Sources */,
+				D1A43470AC7E1270CAF237CE /* ViewerSchemeHandlerTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8BFF279465CDE602E0BEE455 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B3375FA38D10703C1381D08F /* AppDestination.swift in Sources */,
+				01FA641298051CCE856B91B4 /* AppModel.swift in Sources */,
+				DD5A63E5912299B866F17FAA /* FeresaEngine.mm in Sources */,
+				4184F092CAA49A11A7B0187D /* FeresaModelViewer.swift in Sources */,
+				C88B0A37571398D6439B5B4A /* FeresaSlicerApp.swift in Sources */,
+				B4F6240625B34AABEB5C8623 /* ModelLibraryManifest.swift in Sources */,
+				1BDEC9E263F5478AB6FF7B27 /* ModelWorkspaceView.swift in Sources */,
+				DD2E68CE08810ED0C7280860 /* OpenSourceDocument.swift in Sources */,
+				CAA718E9933500F2ADF59FAC /* RootView.swift in Sources */,
+				D3B8830C5F9438B062759A8F /* SettingsViews.swift in Sources */,
+				6CC9364EC39B3A297C49484B /* SliceJob.swift in Sources */,
+				FD253B5E944D7782B1B2216C /* SliceViews.swift in Sources */,
+				DA25982348092692F45C7B2D /* Slicing.swift in Sources */,
+				4FF837598CFFD733020249A1 /* SupportedModelFormat.swift in Sources */,
+				55E6234710DC452FAF129DD7 /* ViewerSchemeHandler.swift in Sources */,
+				BE5A6A956E1EF5608A4BC02E /* ViewerTypes.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B4300D015DA7801E00CA0E3E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8289E917BCE203B875A597DB /* FeresaSlicerUITests.swift in Sources */,
+				F31A5114E3EEAACD3184168B /* SliceFlow.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		24A6B58C4F1B6E82367C8D12 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 53D1F99CC3FE4E3DD2041F8D /* FeresaSlicer */;
+			targetProxy = F5FF563B0975E65D6F0911A2 /* PBXContainerItemProxy */;
+		};
+		BAB40C67F3557C32B3EBD9A7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 53D1F99CC3FE4E3DD2041F8D /* FeresaSlicer */;
+			targetProxy = F4D81FC97197CB2597440795 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		46DBF6782CA9366A9272B4F6 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				AC2D7C3E747496C99ECEACF5 /* en */,
+				CF9443DE00A7372E9BFDF258 /* ru */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		29B4B7F1124A77740352EAF4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"Frameworks\"",
+				);
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = FeresaSlicer/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				OTHER_LDFLAGS = "$(inherited) -lc++ -lz -liconv -lbz2 -lxml2 -lsqlite3 -framework CoreText -framework Accelerate -framework ModelIO -framework SystemConfiguration -framework Security";
+				PRODUCT_BUNDLE_IDENTIFIER = tech.g24.feresa.ios;
+				PRODUCT_NAME = FeresaSlicer;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_OBJC_BRIDGING_HEADER = FeresaSlicer/Engine/FeresaEngine.h;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		3AD1AD0167A242C2D0036E9E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 36;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_LANGUAGE = en;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.17.2;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		6C86C0F4E7B7B73D9A8F5C36 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 36;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_LANGUAGE = en;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.17.2;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		8044C42B93BD72DBA8354DCC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = tech.g24.feresa.ios.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FeresaSlicer.app/FeresaSlicer";
+			};
+			name = Debug;
+		};
+		AC7233B2D00580365868D3B9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"Frameworks\"",
+				);
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = FeresaSlicer/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				OTHER_LDFLAGS = "$(inherited) -lc++ -lz -liconv -lbz2 -lxml2 -lsqlite3 -framework CoreText -framework Accelerate -framework ModelIO -framework SystemConfiguration -framework Security";
+				PRODUCT_BUNDLE_IDENTIFIER = tech.g24.feresa.ios;
+				PRODUCT_NAME = FeresaSlicer;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_OBJC_BRIDGING_HEADER = FeresaSlicer/Engine/FeresaEngine.h;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		ACD0438EB82D01B0B69B0F9B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = tech.g24.feresa.ios.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FeresaSlicer.app/FeresaSlicer";
+			};
+			name = Release;
+		};
+		B02F13881D69C424D1F511B4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = tech.g24.feresa.ios.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = FeresaSlicer;
+			};
+			name = Debug;
+		};
+		D87539E3A779913A881FEA24 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = tech.g24.feresa.ios.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = FeresaSlicer;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		3C0BBF8FE7B3B601C18E019B /* Build configuration list for PBXProject "FeresaSlicer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6C86C0F4E7B7B73D9A8F5C36 /* Debug */,
+				3AD1AD0167A242C2D0036E9E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		717F879CE7FB80B7B1E9CC5A /* Build configuration list for PBXNativeTarget "FeresaSlicer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AC7233B2D00580365868D3B9 /* Debug */,
+				29B4B7F1124A77740352EAF4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8714E92B1DA835367564B53F /* Build configuration list for PBXNativeTarget "FeresaSlicerUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B02F13881D69C424D1F511B4 /* Debug */,
+				D87539E3A779913A881FEA24 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		873F200905C3E08E4690FD0B /* Build configuration list for PBXNativeTarget "FeresaSlicerTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8044C42B93BD72DBA8354DCC /* Debug */,
+				ACD0438EB82D01B0B69B0F9B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = B33FA0E310FEE9A274D7588A /* Project object */;
+}
