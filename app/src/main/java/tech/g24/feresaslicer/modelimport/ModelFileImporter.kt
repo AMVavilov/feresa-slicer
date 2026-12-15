@@ -257,6 +257,7 @@ private const val MaximumVertices = 1_000_000
 private const val MaximumObjTriangles = 750_000L
 private const val MaximumThreeMfSourceTriangles = 750_000L
 private const val MaximumThreeMfExpandedTriangles = 350_000L
+private const val MaximumThreeMfInstances = 350_000
 private const val MaximumStlTriangles = 2_000_000L
 private const val MaximumThreeMfObjects = 10_000
 private const val MaximumThreeMfComponents = 50_000
@@ -507,61 +508,84 @@ private fun parseObj(input: InputStream): List<MeshTriangle> {
 
 private val WhitespaceRegex = Regex("\\s+")
 
-private data class ThreeMfObject(
-    val id: String,
+private class ThreeMfObject(
     val vertices: MutableList<MeshVertex> = mutableListOf(),
     val triangles: MutableList<IntArray> = mutableListOf(),
-    val components: MutableList<ThreeMfComponent> = mutableListOf(),
+    val components: MutableList<ThreeMfInstance> = mutableListOf(),
 )
 
-private data class ThreeMfComponent(val objectId: String, val transform: AffineTransform)
-private data class ThreeMfBuildItem(val objectId: String, val transform: AffineTransform)
+// As in Orca's bbs_3mf importer, an object ID is local to its model part.
+private data class ThreeMfReference(val path: String, val id: String)
+private data class ThreeMfInstance(val ref: ThreeMfReference, val transform: AffineTransform)
 
 private data class ThreeMfDocument(
-    val unitScaleMm: Double,
+    val path: String,
     val objects: Map<String, ThreeMfObject>,
-    val buildItems: List<ThreeMfBuildItem>,
+    val buildItems: List<ThreeMfInstance>,
 ) {
-    fun flatten(): List<MeshTriangle> {
-        val output = ArrayList<MeshTriangle>()
-        val roots = if (buildItems.isNotEmpty()) {
-            buildItems
-        } else {
-            val referenced = objects.values.flatMap { it.components }.mapTo(hashSetOf()) { it.objectId }
-            objects.keys.filterNot(referenced::contains).map { ThreeMfBuildItem(it, AffineTransform.Identity) }
+    fun roots(): List<ThreeMfInstance> {
+        if (buildItems.isNotEmpty()) return buildItems
+        val referenced = objects.values.flatMap { it.components }.mapTo(hashSetOf()) { it.ref }
+        return objects.keys.map { ThreeMfReference(path, it) }
+            .filterNot(referenced::contains)
+            .map { ThreeMfInstance(it, AffineTransform.Identity) }
+    }
+}
+
+private class ThreeMfBudget {
+    var xmlBytes = 0L
+    var objects = 0
+    var vertices = 0
+    var triangles = 0L
+    var components = 0
+    var items = 0
+}
+
+private class ThreeMfAssembly(private val archive: SafeThreeMfPackage) {
+    private val budget = ThreeMfBudget()
+    private val parts = mutableMapOf<String, ThreeMfDocument>()
+    private val recursionStack = mutableSetOf<ThreeMfReference>()
+    private val output = ArrayList<MeshTriangle>()
+    // A graph of repeated empty components can expand without producing any triangles.
+    private var visits = 0
+
+    private fun part(path: String): ThreeMfDocument = parts.getOrPut(path) {
+        val entry = archive.modelEntry(path)
+        if (entry.size < 0 || entry.size > MaximumThreeMfXmlBytes - budget.xmlBytes) {
+            throw ModelTooLargeException()
         }
-        roots.forEach { item -> appendObject(item.objectId, item.transform, linkedSetOf(), output) }
+        budget.xmlBytes += entry.size
+        archive.openBounded(entry, entry.size).use(::rejectXmlDoctype)
+        archive.openBounded(entry, entry.size).use { input ->
+            val handler = ThreeMfHandler(path, budget)
+            secureXmlReader(handler).parse(InputSource(input))
+            handler.document()
+        }
+    }
+
+    fun flatten(): List<MeshTriangle> {
+        part(archive.rootModelEntry().name).roots().forEach { appendObject(it.ref, it.transform) }
         require(output.isNotEmpty()) { "3MF contains no printable triangles" }
         return output
     }
 
-    private fun appendObject(
-        objectId: String,
-        transform: AffineTransform,
-        recursionStack: MutableSet<String>,
-        output: MutableList<MeshTriangle>,
-    ) {
-        if (recursionStack.size >= MaximumComponentDepth) throw ModelTooLargeException()
-        require(recursionStack.add(objectId)) { "3MF component cycle" }
-        val modelObject = objects[objectId] ?: error("3MF references an unknown object")
+    private fun appendObject(ref: ThreeMfReference, transform: AffineTransform) {
+        if (recursionStack.size >= MaximumComponentDepth || ++visits > MaximumThreeMfInstances) {
+            throw ModelTooLargeException()
+        }
+        require(recursionStack.add(ref)) { "3MF component cycle" }
+        val modelObject = part(ref.path).objects[ref.id] ?: error("3MF references an unknown object")
         modelObject.triangles.forEach { indices ->
             if (output.size.toLong() >= MaximumThreeMfExpandedTriangles) throw ModelTooLargeException()
             val transformed = indices.map { index ->
                 val point = modelObject.vertices.getOrNull(index)
                     ?: error("3MF triangle index out of range")
-                transform.apply(point).scaled(unitScaleMm)
+                transform.apply(point)
             }
             output += MeshTriangle(transformed[0], transformed[1], transformed[2])
         }
-        modelObject.components.forEach { component ->
-            appendObject(
-                objectId = component.objectId,
-                transform = transform.after(component.transform),
-                recursionStack = recursionStack,
-                output = output,
-            )
-        }
-        recursionStack.remove(objectId)
+        modelObject.components.forEach { appendObject(it.ref, transform.after(it.transform)) }
+        recursionStack.remove(ref)
     }
 }
 
@@ -633,11 +657,7 @@ private fun MeshVertex.scaled(multiplier: Double): MeshVertex = MeshVertex(
 )
 
 private fun parseThreeMf(file: File): List<MeshTriangle> = SafeThreeMfPackage(file).use { archive ->
-    val modelEntry = archive.rootModelEntry()
-    archive.openBounded(modelEntry, MaximumThreeMfXmlBytes).use(::rejectXmlDoctype)
-    archive.openBounded(modelEntry, MaximumThreeMfXmlBytes).use { input ->
-        parseThreeMfModel(input).flatten()
-    }
+    ThreeMfAssembly(archive).flatten()
 }
 
 private class SafeThreeMfPackage(file: File) : Closeable {
@@ -664,6 +684,11 @@ private class SafeThreeMfPackage(file: File) : Closeable {
         }
     }
 
+    fun modelEntry(path: String): ZipEntry {
+        require(path.endsWith(".model", ignoreCase = true)) { "Invalid 3MF model part" }
+        return entries[path] ?: error("3MF model part is missing")
+    }
+
     fun rootModelEntry(): ZipEntry {
         val relationships = entries["_rels/.rels"]
         if (relationships == null) {
@@ -682,8 +707,7 @@ private class SafeThreeMfPackage(file: File) : Closeable {
         val relationship = modelRelationships.single()
         require(!relationship.external) { "External 3MF model relationships are not allowed" }
         val target = normalizeRelationshipTarget(relationship.target)
-        require(target.lowercase(Locale.US).endsWith(".model")) { "3MF root is not a model part" }
-        return entries[target] ?: error("3MF root model part is missing")
+        return modelEntry(target)
     }
 
     fun openBounded(entry: ZipEntry, maximumBytes: Long): InputStream {
@@ -747,12 +771,6 @@ private fun normalizeRelationshipTarget(target: String): String {
         "Unsafe 3MF relationship target"
     }
     return segments.joinToString("/")
-}
-
-private fun parseThreeMfModel(input: InputStream): ThreeMfDocument {
-    val handler = ThreeMfHandler()
-    secureXmlReader(handler).parse(InputSource(input))
-    return handler.document()
 }
 
 private fun secureXmlReader(handler: DefaultHandler): XMLReader {
@@ -835,15 +853,36 @@ private fun xmlTextReader(input: InputStream): Reader {
     return InputStreamReader(buffered, charset)
 }
 
-private class ThreeMfHandler : DefaultHandler() {
+private const val ProductionNamespace = "http://schemas.microsoft.com/3dmanufacturing/production/2015/06"
+
+private class ThreeMfHandler(
+    private val path: String,
+    private val budget: ThreeMfBudget,
+) : DefaultHandler() {
     private val objects = linkedMapOf<String, ThreeMfObject>()
-    private val buildItems = mutableListOf<ThreeMfBuildItem>()
+    private val buildItems = mutableListOf<ThreeMfInstance>()
     private var currentObject: ThreeMfObject? = null
     private var unitScaleMm = 1.0
-    private var totalVertices = 0
-    private var totalTriangles = 0L
-    private var totalComponents = 0
     private var insideBuild = false
+
+    private fun instance(attributes: Attributes): ThreeMfInstance {
+        val target = attributes.getValue(ProductionNamespace, "path")?.let { raw ->
+            if (raw.length > 4096) throw ModelTooLargeException()
+            val relative = normalizeRelationshipTarget(raw)
+            val parent = path.substringBeforeLast('/', "")
+            if (raw.startsWith('/') || parent.isEmpty()) relative else "$parent/$relative"
+        } ?: path
+        val transform = AffineTransform.parse(attributes.value("transform"))
+        // Normalize translations in their own part's units before composing nested transforms.
+        return ThreeMfInstance(
+            ThreeMfReference(target, attributes.requiredBounded("objectid")),
+            transform.copy(
+                tx = transform.tx * unitScaleMm,
+                ty = transform.ty * unitScaleMm,
+                tz = transform.tz * unitScaleMm,
+            ),
+        )
+    }
 
     override fun startElement(uri: String?, localName: String?, qName: String?, attributes: Attributes) {
         if (!uri.isNullOrBlank() && uri != ThreeMfCoreNamespace) return
@@ -851,44 +890,35 @@ private class ThreeMfHandler : DefaultHandler() {
             "model" -> unitScaleMm = unitScale(attributes.value("unit"))
             "build" -> insideBuild = true
             "object" -> {
-                if (objects.size >= MaximumThreeMfObjects) throw ModelTooLargeException()
+                if (++budget.objects > MaximumThreeMfObjects) throw ModelTooLargeException()
                 val id = attributes.requiredBounded("id")
                 require(id !in objects) { "Duplicate 3MF object id" }
-                currentObject = ThreeMfObject(id).also { objects[id] = it }
+                currentObject = ThreeMfObject().also { objects[id] = it }
             }
             "vertex" -> currentObject?.let { modelObject ->
-                if (totalVertices >= MaximumVertices) throw ModelTooLargeException()
+                if (++budget.vertices > MaximumVertices) throw ModelTooLargeException()
                 modelObject.vertices += MeshVertex(
                     attributes.requiredDouble("x"),
                     attributes.requiredDouble("y"),
                     attributes.requiredDouble("z"),
-                )
-                totalVertices += 1
+                ).scaled(unitScaleMm)
             }
             "triangle" -> currentObject?.let { modelObject ->
-                if (totalTriangles >= MaximumThreeMfSourceTriangles) throw ModelTooLargeException()
+                if (++budget.triangles > MaximumThreeMfSourceTriangles) throw ModelTooLargeException()
                 modelObject.triangles += intArrayOf(
                     attributes.requiredInt("v1"),
                     attributes.requiredInt("v2"),
                     attributes.requiredInt("v3"),
                 )
-                totalTriangles += 1
             }
             "component" -> currentObject?.let { modelObject ->
-                if (totalComponents >= MaximumThreeMfComponents) throw ModelTooLargeException()
-                modelObject.components += ThreeMfComponent(
-                    objectId = attributes.requiredBounded("objectid"),
-                    transform = AffineTransform.parse(attributes.value("transform")),
-                )
-                totalComponents += 1
+                if (++budget.components > MaximumThreeMfComponents) throw ModelTooLargeException()
+                modelObject.components += instance(attributes)
             }
             "item" -> {
                 require(insideBuild) { "3MF item must be inside build" }
-                if (buildItems.size >= MaximumThreeMfBuildItems) throw ModelTooLargeException()
-                buildItems += ThreeMfBuildItem(
-                    objectId = attributes.requiredBounded("objectid"),
-                    transform = AffineTransform.parse(attributes.value("transform")),
-                )
+                if (++budget.items > MaximumThreeMfBuildItems) throw ModelTooLargeException()
+                buildItems += instance(attributes)
             }
         }
     }
@@ -902,8 +932,8 @@ private class ThreeMfHandler : DefaultHandler() {
     }
 
     fun document(): ThreeMfDocument {
-        require(objects.isNotEmpty()) { "3MF contains no objects" }
-        return ThreeMfDocument(unitScaleMm, objects, buildItems)
+        require(objects.isNotEmpty() || buildItems.isNotEmpty()) { "3MF contains no objects" }
+        return ThreeMfDocument(path, objects, buildItems)
     }
 }
 

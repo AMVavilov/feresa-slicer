@@ -8,14 +8,19 @@ import org.junit.Test
 
 class ModelDocumentPolicyTest {
     @Test
-    fun `picker advertises only model MIME types`() {
+    fun `picker includes binary downloads without accepting arbitrary binary intents`() {
         val pickerTypes = ModelDocumentPolicy.pickerMimeTypes.toSet()
 
         assertTrue("model/stl" in pickerTypes)
+        assertTrue("application/vnd.ms-pki.stl" in pickerTypes)
         assertTrue("model/obj" in pickerTypes)
         assertTrue("model/3mf" in pickerTypes)
+        assertTrue("application/vnd.ms-3mfdocument" in pickerTypes)
         assertFalse("*/*" in pickerTypes)
-        assertFalse(ModelDocumentPolicy.GenericBinaryMimeType in pickerTypes)
+        assertTrue(ModelDocumentPolicy.GenericBinaryMimeType in pickerTypes)
+        assertTrue(ModelDocumentPolicy.accepts("cube.3MF", ModelDocumentPolicy.GenericBinaryMimeType))
+        assertFalse(ModelDocumentPolicy.accepts(null, ModelDocumentPolicy.GenericBinaryMimeType))
+        assertFalse(ModelDocumentPolicy.accepts("file.bin", ModelDocumentPolicy.GenericBinaryMimeType))
     }
 
     @Test

@@ -23,6 +23,9 @@ published as GitHub Release assets instead of being committed to the source repo
   `6fc2e14b9a222301f4432cee26d7ab37d3be86d0`.
 - Local STL, OBJ, and 3MF geometry import plus G-code export. OBJ and 3MF are converted offline to
   the validated binary-STL interchange used by the current mobile Orca engine.
+  For OrcaSlicer and Bambu Studio 3MF files, Feresa follows internal production-extension
+  references to model parts and combines their transformed meshes into a single model.
+  Printer profiles, plate assignments and paint data are not imported.
 - Offline Three.js preview for the model and generated extrusion paths.
 - Multi-object plate with tap selection, XYZ move/rotation, linked or per-axis scale, duplicate,
   rename, centre, move-to-bed, lay-flat, collision warnings, and deterministic auto-arrange.

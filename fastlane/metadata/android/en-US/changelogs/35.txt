@@ -1,0 +1,3 @@
+• Select 3MF files directly in Downloads, even when Android lists them as binary files.
+• Open models split across multiple parts in OrcaSlicer and Bambu Studio 3MF files. Feresa imports the geometry and uses your current print settings.
+• Find the app version and build number in Menu.

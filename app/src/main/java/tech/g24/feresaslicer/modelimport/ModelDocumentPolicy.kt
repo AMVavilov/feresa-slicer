@@ -7,11 +7,6 @@ import java.util.Locale
 object ModelDocumentPolicy {
     const val GenericBinaryMimeType = "application/octet-stream"
 
-    /**
-     * MIME types passed to ACTION_OPEN_DOCUMENT. Keep broad fallbacks out of this list so the
-     * document picker does not show unrelated files; providers with missing MIME information can
-     * still hand a model to Feresa through the extension-gated ACTION_VIEW fallback in the manifest.
-     */
     private val modelMimeTypes = linkedSetOf(
         "model/stl",
         "application/sla",
@@ -24,8 +19,10 @@ object ModelDocumentPolicy {
         "application/x-3mf",
     )
 
+    // Android Downloads can label .3mf and .obj as binary. This fallback is only for
+    // browsing. It never makes a nameless binary a trusted incoming model.
     val pickerMimeTypes: Array<String>
-        get() = modelMimeTypes.toTypedArray()
+        get() = (modelMimeTypes + GenericBinaryMimeType).toTypedArray()
 
     val acceptedMimeTypes: Set<String>
         get() = modelMimeTypes.toSet()

@@ -359,6 +359,90 @@ class ModelFileImporterTest {
         assertEquals("Файл повреждён или содержит неподдерживаемую геометрию.", error.message)
     }
 
+    @Test
+    fun `loads Orca split parts by path and local ID with nested transforms and repeated instances`() {
+        val root = assemblyXml("""
+            <component objectid="1" p:path="/3D/Objects/left.model"/>
+            <component objectid="1" p:path="Objects/right.model" transform="1 0 0 0 1 0 0 0 1 10 0 0"/>
+            <component objectid="1" p:path="/3D/Objects/left.model" transform="1 0 0 0 1 0 0 0 1 20 0 0"/>
+        """.trimIndent())
+        val left = assemblyXml("""<component objectid="1" p:path="mesh.model"/>""")
+        val archive = splitArchive(
+            root,
+            "3D/Objects/left.model" to left,
+            "3D/Objects/mesh.model" to simpleThreeMf(2),
+            "3D/Objects/right.model" to simpleThreeMf(8),
+            "3D/Objects/unused.model" to simpleThreeMf(99),
+        )
+        val model = importSplit(archive)
+        assertEquals(3L, model.triangleCount)
+        assertEquals(22.0, model.bounds.width, 0.0001)
+        assertEquals(1.0, model.bounds.depth, 0.0001)
+    }
+
+    @Test
+    fun `resolves production build items by namespace and applies the part unit once`() {
+        val root = """
+            <model xmlns:prod="http://schemas.microsoft.com/3dmanufacturing/production/2015/06">
+              <resources/>
+              <build><item prod:path="/3D/Objects/mesh.model" objectid="1"
+                transform="0.5 0 0 0 1 0 0 0 1 100 0 0"/></build>
+            </model>
+        """.trimIndent()
+        val mesh = simpleThreeMf(4).replace("<model ", "<model unit=\"centimeter\" ")
+        val model = importSplit(splitArchive(root, "3D/Objects/mesh.model" to mesh))
+        assertEquals(1L, model.triangleCount)
+        assertEquals(20.0, model.bounds.width, 0.0001)
+    }
+
+    @Test
+    fun `rejects missing unsafe cyclic and DTD bearing component parts`() {
+        fun link(path: String) = assemblyXml("""<component objectid="1" p:path="$path"/>""")
+        val validPath = "/3D/Objects/mesh.model"
+        val validMesh = simpleThreeMf(2)
+        listOf(
+            link("/3D/missing.model") to validMesh,
+            link("https://example.invalid/mesh.model") to validMesh,
+            link("../3D/Objects/mesh.model") to validMesh,
+            link("/3D/%2e%2e/3D/Objects/mesh.model") to validMesh,
+            link(validPath) to link("/3D/3dmodel.model"),
+            link(validPath) to "<!DOCTYPE model>$validMesh",
+        ).forEach { (root, mesh) ->
+            val archive = splitArchive(root, validPath.drop(1) to mesh)
+            val error = runCatching { importSplit(archive) }.exceptionOrNull() as ModelImportException
+            assertEquals(ModelImportError.MALFORMED_MODEL, error.error)
+            assertTrue(!temporaryFolder.root.resolve("split.stl").exists())
+        }
+    }
+
+    private fun assemblyXml(components: String) = """
+        <model xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"
+               xmlns:p="http://schemas.microsoft.com/3dmanufacturing/production/2015/06">
+          <resources><object id="1"><components>$components</components></object></resources>
+          <build><item objectid="1"/></build>
+        </model>
+    """.trimIndent()
+
+    private fun splitArchive(root: String, vararg parts: Pair<String, String>): ByteArray {
+        val rels = """
+            <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+              <Relationship Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"
+                Target="/3D/3dmodel.model"/>
+            </Relationships>
+        """.trimIndent()
+        return zipArchive(
+            "_rels/.rels" to rels.encodeToByteArray(),
+            "3D/3dmodel.model" to root.encodeToByteArray(),
+            *parts.map { (name, xml) -> name to xml.encodeToByteArray() }.toTypedArray(),
+        )
+    }
+
+    private fun importSplit(archive: ByteArray) = ModelFileImporter.convertToBinaryStl(
+        ByteArrayInputStream(archive),
+        "split.3mf",
+        temporaryFolder.root.resolve("split.stl"),
+    )
+
     private fun simpleThreeMf(width: Int): String = """
         <model xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02">
           <resources><object id="1"><mesh>

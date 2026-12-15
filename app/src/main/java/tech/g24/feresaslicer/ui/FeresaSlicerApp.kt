@@ -194,6 +194,7 @@ internal const val ModelToolpathViewerTestTag = "model-toolpath-viewer"
 internal const val PositionWorkspaceEditorTestTag = "position-workspace-editor"
 internal const val PositionWorkspaceTriggerTestTag = "position-workspace-trigger"
 internal const val ModelWorkspaceNavigationTestTag = "model-workspace-navigation"
+internal const val MenuAppVersionTestTag = "menu-app-version"
 internal val RenderedToolpathSegmentsKey = SemanticsPropertyKey<Long>("RenderedToolpathSegments")
 internal var SemanticsPropertyReceiver.renderedToolpathSegments by RenderedToolpathSegmentsKey
 
@@ -2192,6 +2193,20 @@ fun FeresaSlicerApp(initialPlateWorkspace: PlateWorkspace? = null) {
                             Spacer(Modifier.height(10.dp))
                             Text("Локальный слайсер", fontWeight = FontWeight.SemiBold)
                             Text("Включён и всегда доступен без интернета", color = Muted, fontSize = 13.sp)
+                            Spacer(Modifier.height(12.dp))
+                            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                            Spacer(Modifier.height(10.dp))
+                            Text("Feresa Slicer", fontWeight = FontWeight.SemiBold)
+                            Text(
+                                appVersionDisplayText(
+                                    versionName = BuildConfig.VERSION_NAME,
+                                    versionCode = BuildConfig.VERSION_CODE,
+                                    language = currentUiLanguage(),
+                                ),
+                                modifier = Modifier.testTag(MenuAppVersionTestTag),
+                                color = Muted,
+                                fontSize = 13.sp,
+                            )
                         }
                         StatusCard()
                         OrcaCloudAccountCard(
