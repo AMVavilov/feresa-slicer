@@ -1,0 +1,1 @@
+• Feresa clears temporary model and G-code copies from previous sessions at startup. Original files, exported G-code and settings are preserved.

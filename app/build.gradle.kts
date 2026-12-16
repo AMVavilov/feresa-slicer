@@ -40,8 +40,8 @@ android {
         applicationId = "tech.g24.feresaslicer"
         minSdk = 28
         targetSdk = 36
-        versionCode = 35
-        versionName = "0.17.2-alpha.1"
+        versionCode = 36
+        versionName = "0.17.3-alpha.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         testInstrumentationRunnerArguments["clearPackageData"] = "true"
 
@@ -107,6 +107,8 @@ android {
         }
         create("releaseTest") {
             initWith(getByName("release"))
+            // The test orchestrator clears its target. Never clear an existing Feresa install.
+            applicationIdSuffix = ".instrumentation"
             // The production release remains untouched. This minified target retains only the
             // runtime pieces needed to bootstrap AndroidX instrumentation against R8 output.
             signingConfig = signingConfigs.getByName("debug")

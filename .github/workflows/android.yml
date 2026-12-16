@@ -51,6 +51,9 @@ jobs:
           npm run build:viewer
           git diff --exit-code -- app/src/main/assets/viewer/viewer.bundle.js
 
+      - name: Test Android upgrade checks
+        run: python3 -B scripts/test_android_upgrade.py
+
       - name: Test, build, bundle and lint Android
         run: >-
           ./gradlew

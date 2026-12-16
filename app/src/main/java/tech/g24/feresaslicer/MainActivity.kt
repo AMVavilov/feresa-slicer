@@ -30,6 +30,7 @@ class MainActivity : ComponentActivity() {
 
     private fun routeIncomingModel(intent: Intent?) {
         lifecycleScope.launch(Dispatchers.IO) {
+            WorkspaceCache.process.prepare(cacheDir)
             IncomingModelIntentRouter.route(this@MainActivity, intent)
         }
     }

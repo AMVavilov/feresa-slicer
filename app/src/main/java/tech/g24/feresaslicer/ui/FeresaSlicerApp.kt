@@ -121,6 +121,7 @@ import java.io.File
 import java.util.Locale
 import java.util.UUID
 import kotlin.math.roundToInt
+import tech.g24.feresaslicer.WorkspaceCache
 import tech.g24.feresaslicer.auth.OrcaAuthProvider
 import tech.g24.feresaslicer.auth.OrcaAuthMode
 import tech.g24.feresaslicer.auth.OrcaAuthState
@@ -766,6 +767,7 @@ fun FeresaSlicerApp(initialPlateWorkspace: PlateWorkspace? = null) {
                     isWorking = true
                     errorMessage = null
                     val importedModels = withContext(Dispatchers.IO) {
+                        WorkspaceCache.process.prepare(context.cacheDir)
                         uris.map { uri ->
                             val id = PlateObjectId.newId()
                             id to copyModelToCache(context, uri, id)
@@ -896,6 +898,7 @@ fun FeresaSlicerApp(initialPlateWorkspace: PlateWorkspace? = null) {
                 try {
                     runCatching {
                 withContext(Dispatchers.Default) {
+                    WorkspaceCache.process.prepare(context.cacheDir)
                     val completeProcessPayload = printSettings.toOrcaProcessSettingsPayload()
                     val liveProcessPayload = if (activeProcessProfile == null) {
                         completeProcessPayload

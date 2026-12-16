@@ -9,6 +9,8 @@ skip_device=false
 self_check_only=false
 requested_device_4k=""
 requested_device_16k=""
+previous_apk=""
+aapt_path=""
 report_root="${PROJECT_ROOT}/app/build/reports/pre-play"
 run_started_at="$(date '+%Y-%m-%dT%H:%M:%S%z')"
 run_id="$(date '+%Y%m%d-%H%M%S')-$$"
@@ -48,13 +50,12 @@ readonly BUNDLETOOL_VERSION="1.18.3"
 readonly BUNDLETOOL_SHA256="a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29"
 readonly UPLOAD_CERT_SHA256="228275ccb1841cd921ab45a514deda11323f81040d7abc2af7b9f9288d3fc0bb"
 readonly APPLICATION_ID="tech.g24.feresaslicer"
-readonly TEST_APPLICATION_ID="tech.g24.feresaslicer.test"
 readonly SMOKE_SETTLE_SECONDS=10
 
 usage() {
     cat <<'EOF'
 Usage:
-  scripts/pre-play-release.sh [--device SERIAL] [--device-16k SERIAL]
+  scripts/pre-play-release.sh [--previous-apk PATH] [--device SERIAL] [--device-16k SERIAL]
   scripts/pre-play-release.sh --skip-device
   scripts/pre-play-release.sh --self-check \
     [--device SERIAL] [--device-16k SERIAL]
@@ -67,10 +68,14 @@ Runs the mandatory local gate before uploading Feresa Slicer to Google Play:
   4. verifies the APK signature and APK/AAB 16 KB page compatibility;
   5. runs release instrumentation tests on distinct 4 KiB and 16 KiB ARM64
      Android targets;
-  6. installs and cold-starts the exact signed release APK on both targets,
+  6. upgrades in place and cold-starts the exact signed release APK on both targets,
      requires a live PID, and scans logcat for fatal/ANR/OOM/native failures.
 
 Options:
+  --previous-apk PATH
+                    Seed empty test devices with the previous upload-signed APK.
+                    Otherwise both targets must already hold an older version
+                    with a compatible signature. Never use a personal phone.
   --device SERIAL   Use this online ARM64 adb target for the 4 KiB role. If
                     omitted, select an unambiguous target by PAGE_SIZE=4096.
   --device-16k SERIAL
@@ -647,12 +652,13 @@ run_signed_apk_launch_smoke() {
     [[ "$(sha256_file "${apk_path}")" == "${apk_sha256}" ]] || \
         die "Release APK changed after artifact hashing; refusing install."
 
-    # Instrumentation can leave a differently signed target APK installed.
-    # Uninstall first so the upload-signed candidate is guaranteed to be the
-    # package that the following cold start exercises.
-    "${adb_path}" -s "${serial}" uninstall "${TEST_APPLICATION_ID}" >/dev/null 2>&1 || true
-    "${adb_path}" -s "${serial}" uninstall "${APPLICATION_ID}" >/dev/null 2>&1 || true
-    "${adb_path}" -s "${serial}" install "${apk_path}"
+    # releaseTest has its own ID. Never uninstall, clear or downgrade the release package.
+    local upgrade_args=(--device "${serial}" --adb "${adb_path}" --aapt "${aapt_path}")
+    if [[ -n "${previous_apk}" ]]; then
+        upgrade_args+=(--previous "${previous_apk}")
+    fi
+    python3 scripts/verify-android-upgrade.py "${upgrade_args[@]}" --candidate "${apk_path}"
+    append_summary "PASS | ${role_label} in-place upgrade | app ID and first install time preserved"
 
     "${adb_path}" -s "${serial}" shell dumpsys package "${APPLICATION_ID}" > "${package_log}"
     installed_version_name="$(sed -nE 's/^[[:space:]]*versionName=(.*)$/\1/p' "${package_log}" \
@@ -721,7 +727,7 @@ run_signed_apk_launch_smoke() {
     append_summary "PASS | Exact signed APK ${role_label} launch smoke | serial=${serial} | PID=${pid_before} | version=${installed_version_name} (${installed_version_code}) | ${role}-signed-apk-launch.txt | ${role}-signed-apk-logcat.txt | ${role}-signed-apk-pid-logcat.txt | ${role}-signed-apk-log-scan.txt"
     printf 'Exact signed APK launch smoke passed: role=%s serial=%s pid=%s SHA-256=%s\n' \
         "${role_label}" "${serial}" "${pid_before}" "${apk_sha256}"
-    printf 'Smoke scope: install, cold start, PID survival, and log scan only; no automatic slicing claim.\n'
+    printf 'Smoke scope: in-place update, cold start, PID survival, and log scan only; no automatic slicing claim.\n'
 }
 
 append_summary() {
@@ -818,6 +824,11 @@ finish_report() {
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
+        --previous-apk)
+            [[ $# -ge 2 && -f "$2" ]] || die "--previous-apk needs an existing APK"
+            previous_apk="$(cd -- "$(dirname -- "$2")" && pwd -P)/$(basename -- "$2")"
+            shift 2
+            ;;
         --device)
             [[ $# -ge 2 ]] || { printf 'Missing value for --device\n' >&2; usage >&2; exit 2; }
             requested_device_4k="$2"
@@ -879,6 +890,7 @@ for required_file in \
     package-lock.json \
     package.json \
     gradlew \
+    scripts/verify-android-upgrade.py \
     scripts/verify-16kb-aab.sh; do
     [[ -f "${required_file}" ]] || die "Required project file is missing: ${required_file}"
 done
@@ -911,6 +923,17 @@ append_summary "PASS | Bundletool pin | version=${BUNDLETOOL_VERSION} | SHA-256=
 
 adb_path=""
 if [[ "${skip_device}" != true ]]; then
+    require_command python3
+    aapt_path="$(find_sdk_tool aapt || true)"
+    [[ -n "${aapt_path}" ]] || die "aapt is required for the upgrade check."
+    if [[ -n "${previous_apk}" ]]; then
+        [[ "${previous_apk}" != "${apk_path}" ]] || die "Save the previous APK outside the release output before rebuilding."
+        previous_signer="$("${apksigner_path}" verify --print-certs "${previous_apk}" |
+            sed -nE 's/^Signer #1 certificate SHA-256 digest:[[:space:]]*(.*)$/\1/p')"
+        [[ "$(normalized_certificate_digest "${previous_signer}")" == "${UPLOAD_CERT_SHA256}" ]] ||
+            die "The previous APK must have the same pinned upload certificate."
+        append_summary "PASS | Previous APK upload signer | SHA-256=$(sha256_file "${previous_apk}")"
+    fi
     adb_path="$(resolve_adb || true)"
     [[ -n "${adb_path}" ]] || die "adb was not found. Set ANDROID_SDK_ROOT or add adb to PATH."
     select_and_record_devices "${adb_path}"

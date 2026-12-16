@@ -10,6 +10,7 @@ The mandatory entry point is one command from a clean, non-iCloud checkout:
 
 ```bash
 scripts/pre-play-release.sh \
+  --previous-apk "$PREVIOUS_UPLOAD_APK" \
   --device emulator-5554 \
   --device-16k emulator-5556
 ```
@@ -191,8 +192,17 @@ That target uses the production R8 rules plus a tiny test-only bootstrap keep
 file; it catches JNI name changes without changing the Play APK/AAB. It must run
 on both page-size targets.
 
-Only after instrumentation passes, the gate installs the byte-for-byte signed
-release APK on both targets, force-stops it, cold-starts it, requires a live PID,
+The releaseTest package has its own .instrumentation suffix. Android Test
+Orchestrator can clear that package without clearing Feresa. Use disposable
+targets. Start with an older upload-signed APK already installed or supply
+--previous-apk from outside the build output directory to seed empty targets.
+Keep the previous artifact separately before rebuilding. The upgrade check
+requires a strictly increasing version code and an unchanged Android app ID
+and first install time. It stops on failure without uninstalling or clearing
+the old version. For a repeat run restore a snapshot of the old test device.
+
+Only after instrumentation passes, the gate updates both targets with the
+byte-for-byte signed release APK, force-stops it, cold-starts it, requires a live PID,
 keeps the launch window open long enough for input-dispatch ANR reporting, and
 scans captured logcat for Java/Kotlin fatal exceptions, ANRs, OOMs, and native
 fatal signals. ABI/page size and the PID are required again after the capture.
@@ -205,10 +215,8 @@ A condensed equivalent of the per-device smoke is:
 
 ```bash
 for ANDROID_SERIAL in "$ARM64_4K_SERIAL" "$ARM64_16K_SERIAL"; do
-  # releaseTest instrumentation can leave a differently signed target package.
-  adb -s "$ANDROID_SERIAL" uninstall tech.g24.feresaslicer.test || true
-  adb -s "$ANDROID_SERIAL" uninstall tech.g24.feresaslicer || true
-  adb -s "$ANDROID_SERIAL" install "$RELEASE_APK"
+  python3 scripts/verify-android-upgrade.py --device "$ANDROID_SERIAL" \
+    --previous "$PREVIOUS_UPLOAD_APK" --candidate "$RELEASE_APK"
   adb -s "$ANDROID_SERIAL" logcat -c
   adb -s "$ANDROID_SERIAL" shell am force-stop tech.g24.feresaslicer
   adb -s "$ANDROID_SERIAL" shell monkey \
@@ -357,3 +365,32 @@ equivalent immutable release artifact). Do not overwrite an earlier report.
 The automated script may write only `AUTOMATED PASSED / MANUAL +
 PLAY-DELIVERED REQUIRED`, `INCOMPLETE`, or `FAILED`. It cannot write `APPROVE` for
 the upload; that decision requires a human-owned, documented manual matrix.
+
+## Google Play update diagnosis
+
+On an authorized phone, capture the installer result before rebooting. This
+read-only command filters Android's retained install sessions to the Feresa
+package. It prints timestamps, numeric status and installer error identifiers.
+
+```sh
+python3 scripts/verify-android-upgrade.py --device "$ANDROID_SERIAL" --history
+```
+
+An empty history is inconclusive. The system may have discarded the record or
+Play may have failed before opening an install session. Keep the existing app
+and its private data. Do not install a debug or upload-signed APK over Play.
+
+To check delivery artifacts, extract both complete device-specific APK sets
+from Play Console for the same device configuration into separate directories.
+Use a disposable device and the Android SDK build tools on PATH. This tests the
+package manager and does not simulate Play download, delta delivery or licensing.
+
+```sh
+python3 scripts/verify-android-upgrade.py --device "$ANDROID_SERIAL" \
+  --previous previous/*.apk --candidate candidate/*.apk
+```
+
+Check the signed-in Play update separately. Open a known model before and after
+the update, verify the original file hash, profile selection and print settings.
+The Android plate is in memory. Its generated mesh and unsaved G-code are
+temporary. Export files you need to keep before ending the session.
